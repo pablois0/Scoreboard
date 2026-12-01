@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="474.0" prefWidth="600.0" spacing="10.0" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.OperatorController">
+   <children>
+      <Label prefHeight="37.0" prefWidth="131.0" styleClass="operator-title" text="Press Box">
+      </Label>
+      <Label text="Score Board Operator Controls" />
+      <Label text="Team Setup" />
+      <HBox prefHeight="37.0" prefWidth="600.0" spacing="20.0">
+         <children>
+            <Label text="Home Team" />
+            <TextField fx:id="homeTeamName" prefHeight="25.0" prefWidth="358.0" />
+         </children>
+      </HBox>
+      <HBox prefHeight="23.0" prefWidth="600.0" spacing="13.0">
+         <children>
+            <Label text="Visiting Team" />
+            <TextField fx:id="visitingTeamName" prefHeight="25.0" prefWidth="358.0" />
+         </children>
+      </HBox>
+      <Button fx:id="setNamesButton" mnemonicParsing="false" onAction="#setUpdateNames" text="Set / Update Team Names" />
+      <HBox prefHeight="100.0" prefWidth="200.0">
+         <children>
+            <Label fx:id="statusLabel" text="Status: " />
+            <Label fx:id="lastActionLabel" text="Last Score: ">
+               <padding>
+                  <Insets left="10.0" />
+               </padding>
+            </Label>
+         </children>
+      </HBox>
+      <Label text="Select Scoring Team" />
+      <HBox prefHeight="43.0" prefWidth="600.0" spacing="20.0">
+         <children>
+            <RadioButton fx:id="homeButton" mnemonicParsing="false" selected="true" text="Home">
+               <toggleGroup>
+                  <ToggleGroup fx:id="selectGroupScore" />
+               </toggleGroup>
+            </RadioButton>
+            <RadioButton fx:id="visitorButton" mnemonicParsing="false" text="Visitors" toggleGroup="$selectGroupScore" />
+         </children>
+      </HBox>
+      <Label text="Select A Scoring Event" />
+      <HBox prefHeight="48.0" prefWidth="570.0" spacing="20.0">
+         <children>
+            <Button fx:id="plus6" mnemonicParsing="false" onAction="#add6ToScore" prefHeight="25.0" prefWidth="212.0" text="Touchdown +6" />
+            <Button fx:id="plus3" mnemonicParsing="false" onAction="#add3ToScore" prefHeight="25.0" prefWidth="205.0" text="Field Goal +3" />
+         </children>
+      </HBox>
+      <HBox prefHeight="37.0" prefWidth="570.0" spacing="20.0">
+         <children>
+            <Button fx:id="plus2" mnemonicParsing="false" onAction="#add2ToScore" prefHeight="25.0" prefWidth="212.0" text="Safety / 2-Point +2">
+               <opaqueInsets>
+                  <Insets />
+               </opaqueInsets>
+            </Button>
+            <Button fx:id="plus1" mnemonicParsing="false" onAction="#add1ToScore" prefHeight="25.0" prefWidth="205.0" text="Extra Point +1" />
+         </children>
+      </HBox>
+      <HBox prefHeight="34.0" prefWidth="600.0" spacing="20.0">
+         <children>
+            <Button fx:id="undoButton" mnemonicParsing="false" onAction="#undoLastAction" text="Undo Last Score" />
+            <Button fx:id="clearGameButton" mnemonicParsing="false" onAction="#clearGame" styleClass="clear-button" text="Clear Game" />
+         </children>
+      </HBox>
+      <Label text="Current Scores" />
+      <HBox prefHeight="100.0" prefWidth="200.0" spacing="30.0">
+         <children>
+            <Label fx:id="homeScoreLabel" text="Home Team : #" />
+            <Label fx:id="visitingScoreLabel" text="Visiting Team: #" />
+         </children>
+      </HBox>
+   </children>
+   <padding>
+      <Insets bottom="10.0" left="20.0" right="10.0" top="10.0" />
+   </padding>
+</VBox>
