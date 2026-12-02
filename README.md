@@ -13,16 +13,17 @@ The architecture that was used to implement this project was Model-View-Controll
 ## Design Decisions
 
 ## Testing
-
-
+Testing was done in the `ScoreboardTests.java` file. A scoreboard is initialized and team names are set. There are different functions each to test different cases. In each of the functions we use a helper function called checks(), which is used to determine is the test case failed or passed and is displayed to the user. The command required to run the test Java file is:
+    ```powershell
+    java -cp out model.ScoreboardTests
+    ```
 ## CSS and Usability
 All visual styling is centralized in `styles.css` to maintain consistency while tailoring each interface to its specific user:
 
 * **Spectator View:** Uses high-contrast colors, large bold typography, and minimal clutter so scores and team names are easily readable from a distance.
-* **Operator View:** Uses clearly grouped controls, distinct button colors for primary actions (e.g., scoring points) versus destructive actions (e.g., resetting the game), and responsive layout constraints (`minWidth`/`minHeight`) to prevent accidental misclicks during live gameplay.
+* **Operator View:** Uses clearly grouped controls, distinct button colors for primary actions (e.g., scoring points) versus destructive actions (e.g., resetting the game).
 
 ## Build and Run Instructions
-
 ### Prerequisites
 * **Java Development Kit (JDK):** Version 27 downloaded from gluonhq.com. $FX must point to its lib folder.
 
@@ -40,15 +41,16 @@ Open the code in your editor of choice. For instance, if you use VS Code:
 
 2. Run the following commands:
     ```powershell
-    * $FX = "C:<file path to JavaFX"
-    * Remove-Item -Recurse -Force out\*
-    * javac --module-path $FX --add-modules javafx.controls,javafx.fxml -d out src\model\*.java src\controller\*.java src\app\*.java
-    * Copy-Item -Recurse -Force src\view out\
-    * java -cp out model.ScoreboardTests
-    * java --module-path $FX --add-modules javafx.controls,javafx.fxml -cp out app.App
+    $FX = "C:<file path to JavaFX"
+    Remove-Item -Recurse -Force out\*
+    javac --module-path $FX --add-modules javafx.controls,javafx.fxml -d out src\model\*.java src\controller\*.java src\app\*.java
+    Copy-Item -Recurse -Force src\view out\
+    java -cp out model.ScoreboardTests
+    java --module-path $FX --add-modules javafx.controls,javafx.fxml -cp out app.App
     ```
 
 ## Known Limitations
+There is no confirmation button for clearing a game, there is also not a timer or a quarter counter. Also one thing that could cause a little confusion would be the status and the last-action labels as they share one line.
 
 ## External References and AI Use
 * **External Resources:**
