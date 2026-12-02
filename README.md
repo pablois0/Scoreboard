@@ -3,7 +3,12 @@
 ## Application Overview
 This JavaFX desktop application provides a real-time digital scoreboard for a football game. Its purpose is to separate game management from public viewing by providing two synchronized windows: a clean, high-visibility **Spectator View** for audiences and an interactive **Operator Control Panel** for scorekeepers.
 ## Architecture and MVC
-List any languages, frameworks, or tools required before installation (e.g., Java 17+, Python 3.10+, C++17).
+The architecture that was used to implement this project was Model-View-Controller (MVC). 
+
+* **Model (`[e.g., Scoreboard.java]`):** Encapsulates all core game state, including team names, scores, period/quarter tracking, and game clock logic. It contains no references to JavaFX UI components.
+* **Views (`spectator.fxml` & `operator.fxml`):** Define the visual layout for each window using FXML and are styled via `styles.css`.
+* **Controllers (`[e.g., SpectatorController.java]` & `[e.g., OperatorController.java]`):** Handle user input from the Operator view and update the UI labels in both windows.
+* **Shared State Across Windows:** In `App.java`, a single instance of the `Scoreboard` model is instantiated and injected into both controllers after loading each window with separate `FXMLLoader` instances. Both views stay synchronized via [describe your mechanism: e.g., JavaFX Properties/bindings, an Observer/listener pattern on the model, or direct controller refresh calls].
 
 ## Design Decisions
 
