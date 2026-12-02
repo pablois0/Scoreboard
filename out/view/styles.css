@@ -39,7 +39,7 @@
 
 /* Targets any Label with styleClass="team-title" */
 .team-title {
-    -fx-text-fill: #0022ff;
+    -fx-text-fill: #ffffff;
     -fx-font-size: 20px;
     -fx-font-weight: bold;
 }

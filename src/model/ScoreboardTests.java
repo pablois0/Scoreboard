@@ -46,6 +46,8 @@ public class ScoreboardTests {
         check(g, "home name set", "Aggies".equals(s.getHomeTeamName()));
         check(g, "away name set", "Texas Longhorns".equals(s.getAwayTeamName()));
         check(g, "blank names rejected", throwsException(() -> s.setTeamNames("", ""), IllegalArgumentException.class));
+        check(g, "blank names rejected", throwsException(() -> s.setTeamNames("Aggies", ""), IllegalArgumentException.class));
+        check(g, "blank names rejected", throwsException(() -> s.setTeamNames("   ", ""), IllegalArgumentException.class));
         check(g, "null name rejected", throwsException(() -> s.setTeamNames(null, "X"), IllegalArgumentException.class));
         check(g, "names unchanged after rejection", "Aggies".equals(s.getHomeTeamName()));
     }
@@ -59,6 +61,9 @@ public class ScoreboardTests {
         s.addPointsToAway(3);
         check(g, "away +3", s.getAwayScore() == 3);
         check(g, "description after away FG", s.getLastActionDescription().equals("Texas Longhorns +3 (Field Goal)"));
+        s.addPointsToAway(2);
+        check(g, "away +2", s.getAwayScore() == 5);
+        check(g, "description after away 2pt", s.getLastActionDescription().equals("Texas Longhorns +2 (Two-Point Conversion)"));
         s.addPointsToHome(1);
         check(g, "home extra point", s.getHomeScore() == 7);
         check(g, "invalid points (5) throws", throwsException(() -> s.addPointsToHome(5), IllegalArgumentException.class));
