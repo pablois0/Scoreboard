@@ -26,8 +26,8 @@ public class Scoreboard {
         if (home == null || home.isBlank() || away == null || away.isBlank()) {
             throw new IllegalArgumentException("Team names cannot be null or blank");
         }
-        this.homeTeamName = home;
-        this.awayTeamName = away;
+        this.homeTeamName = home.trim();
+        this.awayTeamName = away.trim();
         notifyListeners();
     }
 

@@ -32,8 +32,8 @@ public class OperatorController implements ScoreboardListener {
 
     @FXML
     private void setUpdateNames(ActionEvent event) {
-        String homeName = homeTeamName.getText().trim();
-        String awayName = visitingTeamName.getText().trim();
+        String homeName = homeTeamName.getText();
+        String awayName = visitingTeamName.getText();
         try {
             scoreboard.setTeamNames(homeName, awayName);
             statusLabel.setText("Team names set successfully.");

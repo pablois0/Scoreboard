@@ -63,7 +63,7 @@ public class ScoreboardTests {
         check(g, "description after away FG", s.getLastActionDescription().equals("Texas Longhorns +3 (Field Goal)"));
         s.addPointsToAway(2);
         check(g, "away +2", s.getAwayScore() == 5);
-        check(g, "description after away 2pt", s.getLastActionDescription().equals("Texas Longhorns +2 (Two-Point Conversion)"));
+        check(g, "description after away 2pt", s.getLastActionDescription().equals("Texas Longhorns +2 (Two Point Conversion)"));
         s.addPointsToHome(1);
         check(g, "home extra point", s.getHomeScore() == 7);
         check(g, "invalid points (5) throws", throwsException(() -> s.addPointsToHome(5), IllegalArgumentException.class));
@@ -95,6 +95,56 @@ public class ScoreboardTests {
         check(g, "history cleared", s.getLastActionDescription().equals("No actions yet."));
         check(g, "undo after clear does not throw", !throwsException(s::undoLast, Exception.class));
         check(g, "team names kept", "Aggies".equals(s.getHomeTeamName()) && "Texas Longhorns".equals(s.getAwayTeamName()));
+        s.undoLast();
+        check(g, "scores still 0 after clear then undo", s.getHomeScore() == 0 && s.getAwayScore() == 0);
+    }
+
+    static void testEachPointValue() {
+        String g = "EachPointValue";
+        for (int p : new int[] {1, 2, 3, 6}) {
+            Scoreboard s = newGame();
+            s.addPointsToHome(p);
+            check(g, "home +" + p + " alone", s.getHomeScore() == p && s.getAwayScore() == 0);
+        }
+    }
+
+    static void testRenameKeepsScores() {
+        String g = "Rename";
+        Scoreboard s = newGame();
+        s.addPointsToHome(6);
+        s.addPointsToAway(3);
+        s.setTeamNames("Bears", "Owls");
+        check(g, "scores kept after rename", s.getHomeScore() == 6 && s.getAwayScore() == 3);
+        check(g, "new names applied", "Bears".equals(s.getHomeTeamName()) && "Owls".equals(s.getAwayTeamName()));
+    }
+
+    static void testInvalidPoints() {
+        String g = "InvalidPoints";
+        Scoreboard s = newGame();
+        for (int p : new int[] {0, -6, 4}) {
+            check(g, "home " + p + " throws", throwsException(() -> s.addPointsToHome(p), IllegalArgumentException.class));
+        }
+        check(g, "away 4 throws", throwsException(() -> s.addPointsToAway(4), IllegalArgumentException.class));
+        check(g, "scores unchanged", s.getHomeScore() == 0 && s.getAwayScore() == 0);
+        check(g, "no event recorded", !s.canUndo());
+    }
+
+    static void testInvalidNamesKeepBoth() {
+        String g = "InvalidNames";
+        Scoreboard s = newGame();
+        check(g, "\" \" rejected", throwsException(() -> s.setTeamNames(" ", " "), IllegalArgumentException.class));
+        check(g, "valid + invalid rejected", throwsException(() -> s.setTeamNames("Bears", " "), IllegalArgumentException.class));
+        check(g, "both names unchanged", "Aggies".equals(s.getHomeTeamName()) && "Texas Longhorns".equals(s.getAwayTeamName()));
+    }
+
+    static void testCanUndo() {
+        String g = "CanUndo";
+        Scoreboard s = newGame();
+        check(g, "false at start", !s.canUndo());
+        s.addPointsToHome(6);
+        check(g, "true after score", s.canUndo());
+        s.clearGame();
+        check(g, "false after clear", !s.canUndo());
     }
 
     public static void main(String[] args) {
@@ -103,6 +153,11 @@ public class ScoreboardTests {
         testScoring();
         testUndo();
         testClearGame();
+        testEachPointValue();
+        testRenameKeepsScores();
+        testInvalidPoints();
+        testInvalidNamesKeepBoth();
+        testCanUndo();
         System.out.println();
         System.out.println("Passed: " + passed + "  Failed: " + failed);
     }

@@ -15,6 +15,7 @@ public class App extends Application {
     @Override
     public void start(Stage spectatorStage) throws Exception {
         Scoreboard scoreboard = new Scoreboard();
+        String css = getClass().getResource("/view/styles.css").toExternalForm();
 
         FXMLLoader spectatorLoader = new FXMLLoader(getClass().getResource("/view/spectator.fxml"));
         Parent spectatorRoot = spectatorLoader.load();
@@ -28,17 +29,19 @@ public class App extends Application {
         operatorController.setScoreboard(scoreboard);
         scoreboard.addListener(operatorController);
 
+        Scene spectatorScene = new Scene(spectatorRoot);
+        spectatorScene.getStylesheets().add(css);
+
+        Scene operatorScene = new Scene(operatorRoot);
+        operatorScene.getStylesheets().add(css);
+
         spectatorStage.setTitle("Spectator View");
-        spectatorStage.setScene(new Scene(spectatorRoot));
-        spectatorStage.setMinWidth(600);
-        spectatorStage.setMinHeight(400);
+        spectatorStage.setScene(spectatorScene);
         spectatorStage.show();
 
         Stage operatorStage = new Stage();
         operatorStage.setTitle("Operator View");
-        operatorStage.setScene(new Scene(operatorRoot));
-        operatorStage.setMinWidth(600);
-        operatorStage.setMinHeight(400);
+        operatorStage.setScene(operatorScene);
         operatorStage.show();
     }
 
